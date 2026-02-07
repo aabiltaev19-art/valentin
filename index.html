@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Приглашение для Шырайлым 💌</title>
+
+    <style>
+        /* Базовые настройки для iOS */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* Динамическая высота для Safari (dvh) */
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #ff4e8a, #ff9eb5);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            width: 85%;
+            max-width: 400px;
+            z-index: 10;
+            animation: fadeIn 1.2s ease-out;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 { 
+            color: #ff4e8a; 
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin: 15px 0;
+            letter-spacing: 1px;
+        }
+
+        p { 
+            color: #555; 
+            font-size: 18px; 
+            line-height: 1.5;
+        }
+
+        .countdown {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff0f5;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff4e8a;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            background: #ff4e8a;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 78, 138, 0.3);
+            width: 100%;
+        }
+
+        button:active {
+            transform: scale(0.95);
+            background: #e63e79;
+        }
+
+        /* Анимация появления карточки */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Исправленные сердечки для iPhone */
+        .heart {
+            position: absolute;
+            top: -50px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            will-change: transform; /* Подсказка для iPhone оптимизировать анимацию */
+            animation: fall linear forwards;
+            -webkit-animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @-webkit-keyframes fall {
+            0% { -webkit-transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { -webkit-transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Приглашение 💌</h1>
+    <div class="name">ШЫРАЙЛЫМ</div>
+    <p>
+        Я хочу провести этот особенный вечер с тобой.<br><br>
+        Ты пойдешь со мной на свидание 14 февраля?
+    </p>
+
+    <div class="countdown" id="countdown">Загрузка...</div>
+
+    <button onclick="openWhatsApp()">Ответить в WhatsApp 💖</button>
+</div>
+
+<script>
+    // 1. Обратный отсчет (надежная логика)
+    function updateCountdown() {
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        let target = new Date(currentYear, 1, 14, 0, 0, 0); // Месяцы в JS начинаются с 0 (1 = февраль)
+
+        if (now > target) {
+            target = new Date(currentYear + 1, 1, 14, 0, 0, 0);
+        }
+
+        const diff = target - now;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("countdown").innerHTML = 
+            `До 14 февраля осталось:<br>${d}д ${h}ч ${m}м ${s}с`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 2. Оптимизированные сердечки
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        
+        // Массив эмодзи для разнообразия
+        const types = ["❤️", "💖", "💕", "🌸", "✨"];
+        heart.innerHTML = types[Math.floor(Math.random() * types.length)];
+        
+        heart.style.left = Math.random() * 100 + "vw";
+        
+        // Разная скорость падения
+        const duration = (Math.random() * 3 + 4) + "s";
+        heart.style.animationDuration = duration;
+        heart.style.webkitAnimationDuration = duration;
+        
+        // Разный размер
+        heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+        
+        document.body.appendChild(heart);
+
+        // Чистим память: удаляем элемент после анимации
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+
+    // Запускаем создание сердечек
+    setInterval(createHeart, 400);
+
+    // 3. Переход в WhatsApp
+    function openWhatsApp() {
+        const phone = "77777341172";
+        const text = "Я согласна ❤️ 14 февраля — наш день 😌";
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank");
+    }
+</script>
+
+</body>
+</html>
